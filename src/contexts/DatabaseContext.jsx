@@ -107,6 +107,13 @@ export const DatabaseProvider = ({ children }) => {
     return result[0]?.values.map(([id, name]) => ({ id, name })) || []
   }
 
+  const findUserByName = (name) => {
+    if (!db) return null
+    const result = db.exec("SELECT id, name FROM users WHERE name = ? LIMIT 1", [name])
+    const row = result[0]?.values[0]
+    return row ? { id: row[0], name: row[1] } : null
+  }
+
   const createUser = (name) => {
     if (!db) throw new Error('Database not initialized')
     const id = crypto.randomUUID()
@@ -206,15 +213,19 @@ export const DatabaseProvider = ({ children }) => {
 
   const importJson = async (jsonData) => {
     if (!db) throw new Error('Database not initialized')
-    
-    // Clear existing data
-    db.exec("DELETE FROM workouts")
-    db.exec("DELETE FROM users")
-    
+    // Do NOT wipe globally. Upsert by user name.
+
     // Handle canonical format (users-first)
     if (jsonData.users && Array.isArray(jsonData.users)) {
       for (const userData of jsonData.users) {
-        const user = createUser(userData.name)
+        // Find or create user by unique name
+        let user = findUserByName(userData.name)
+        if (!user) {
+          user = createUser(userData.name)
+        } else {
+          // Override existing workouts for this user (keep others intact)
+          db.exec("DELETE FROM workouts WHERE user_id = ?", [user.id])
+        }
         
         if (userData.workouts && Array.isArray(userData.workouts)) {
           for (const workoutData of userData.workouts) {
@@ -240,7 +251,13 @@ export const DatabaseProvider = ({ children }) => {
     }
     // Handle legacy format
     else if (jsonData.exercises && Array.isArray(jsonData.exercises)) {
-      const defaultUser = createUser('Default User')
+      // For legacy, target a single "Default User" profile by name
+      let defaultUser = findUserByName('Default User')
+      if (!defaultUser) {
+        defaultUser = createUser('Default User')
+      } else {
+        db.exec("DELETE FROM workouts WHERE user_id = ?", [defaultUser.id])
+      }
       
       for (const exerciseData of jsonData.exercises) {
         const dayId = normalizeDayId(exerciseData.day)
@@ -317,6 +334,33 @@ export const DatabaseProvider = ({ children }) => {
     return exportData
   }
 
+  const exportUserData = (userId) => {
+    if (!db) throw new Error('Database not initialized')
+    const result = db.exec("SELECT name FROM users WHERE id = ?", [userId])
+    const userName = result[0]?.values?.[0]?.[0]
+    if (!userName) return null
+    const days = ['mon', 'tue', 'wed', 'thu', 'fri']
+    const workouts = []
+    days.forEach((dayId) => {
+      listWorkouts(userId, dayId).forEach(w => {
+        workouts.push({
+          day: dayId,
+          title: w.title,
+          sets: w.sets,
+          reps: w.reps,
+          focus: w.focus,
+          video_url: w.video_url,
+          benefits: w.benefits,
+          equipment: w.equipment,
+          difficulty: w.difficulty,
+          rest_seconds: w.rest_seconds,
+          order_index: w.order_index,
+        })
+      })
+    })
+    return { users: [{ name: userName, workouts }] }
+  }
+
   const downloadData = () => {
     const data = exportData()
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
@@ -324,6 +368,20 @@ export const DatabaseProvider = ({ children }) => {
     const a = document.createElement('a')
     a.href = url
     a.download = `gymdays-export-${new Date().toISOString().split('T')[0]}.json`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
+  }
+
+  const downloadUserData = (userId) => {
+    const data = exportUserData(userId)
+    if (!data) return
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `gymdays-${data.users[0].name.replace(/[^a-z0-9_-]+/gi,'-')}-${new Date().toISOString().split('T')[0]}.json`
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
@@ -346,7 +404,10 @@ export const DatabaseProvider = ({ children }) => {
     reorderWorkout,
     importJson,
     exportData,
-    downloadData
+    downloadData,
+    exportUserData,
+    downloadUserData,
+    findUserByName
   }
 
   return (
