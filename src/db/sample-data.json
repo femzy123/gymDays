@@ -1,0 +1,92 @@
+{
+  "users": [
+    {
+      "name": "Alice",
+      "workouts": [
+        {
+          "day": "mon",
+          "title": "Dumbbell Bench Press",
+          "sets": 3,
+          "reps": "10-12",
+          "focus": "Chest",
+          "video_url": "https://www.youtube.com/watch?v=VmB1G1K7v94",
+          "benefits": "Builds chest size and strength.",
+          "equipment": "Dumbbells",
+          "difficulty": "Beginner",
+          "rest_seconds": 60,
+          "order_index": 0
+        },
+        {
+          "day": "mon",
+          "title": "Incline Dumbbell Press",
+          "sets": 3,
+          "reps": "8-10",
+          "focus": "Upper Chest",
+          "video_url": "https://www.youtube.com/watch?v=8iPEnov-lmU",
+          "benefits": "Targets the upper portion of the chest.",
+          "equipment": "Dumbbells",
+          "difficulty": "Intermediate",
+          "rest_seconds": 90,
+          "order_index": 1
+        },
+        {
+          "day": "tue",
+          "title": "Pull-ups",
+          "sets": 3,
+          "reps": "5-8",
+          "focus": "Back",
+          "video_url": null,
+          "benefits": "Builds back width and strength.",
+          "equipment": "Pull-up bar",
+          "difficulty": "Intermediate",
+          "rest_seconds": 120,
+          "order_index": 0
+        },
+        {
+          "day": "wed",
+          "title": "Squats",
+          "sets": 4,
+          "reps": "12-15",
+          "focus": "Legs",
+          "video_url": "https://www.youtube.com/watch?v=YaXPRqUwItQ",
+          "benefits": "Builds leg strength and power.",
+          "equipment": "Bodyweight",
+          "difficulty": "Beginner",
+          "rest_seconds": 60,
+          "order_index": 0
+        }
+      ]
+    },
+    {
+      "name": "Bob",
+      "workouts": [
+        {
+          "day": "mon",
+          "title": "Barbell Bench Press",
+          "sets": 4,
+          "reps": "6-8",
+          "focus": "Chest",
+          "video_url": "https://www.youtube.com/watch?v=rT7DgCr-3pg",
+          "benefits": "Heavy compound movement for chest development.",
+          "equipment": "Barbell",
+          "difficulty": "Advanced",
+          "rest_seconds": 180,
+          "order_index": 0
+        },
+        {
+          "day": "fri",
+          "title": "Deadlifts",
+          "sets": 3,
+          "reps": "5",
+          "focus": "Full Body",
+          "video_url": "https://www.youtube.com/watch?v=op9kVnSso6Q",
+          "benefits": "Full body strength and power development.",
+          "equipment": "Barbell",
+          "difficulty": "Advanced",
+          "rest_seconds": 240,
+          "order_index": 0
+        }
+      ]
+    }
+  ]
+}

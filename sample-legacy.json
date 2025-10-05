@@ -1,0 +1,50 @@
+{
+  "workout_plan_title": "Beginner 5-Day Split",
+  "exercises": [
+    {
+      "day": "Monday",
+      "exercise": "Dumbbell Bench Press",
+      "sets": "3",
+      "reps": "10-12",
+      "focus": "Chest",
+      "video": "https://www.youtube.com/watch?v=VmB1G1K7v94",
+      "benefits": "Builds chest size and strength."
+    },
+    {
+      "day": "Tuesday",
+      "exercise": "Pull-ups",
+      "sets": "3",
+      "reps": "5-8",
+      "focus": "Back",
+      "video": "[Search for: pull up form]",
+      "benefits": "Builds back width and strength."
+    },
+    {
+      "day": "Wednesday",
+      "exercise": "Squats",
+      "sets": "4",
+      "reps": "12-15",
+      "focus": "Legs",
+      "video": "https://www.youtube.com/watch?v=YaXPRqUwItQ",
+      "benefits": "Builds leg strength and power."
+    },
+    {
+      "day": "Thursday",
+      "exercise": "Overhead Press",
+      "sets": "3",
+      "reps": "8-10",
+      "focus": "Shoulders",
+      "video": "[Search for: overhead press form]",
+      "benefits": "Builds shoulder strength and stability."
+    },
+    {
+      "day": "Friday",
+      "exercise": "Deadlifts",
+      "sets": "3",
+      "reps": "5",
+      "focus": "Full Body",
+      "video": "https://www.youtube.com/watch?v=op9kVnSso6Q",
+      "benefits": "Full body strength and power development."
+    }
+  ]
+}
